@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yozgi Maktab Toʻlov Nazorati</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-title">Yozgi Maktab Toʻlov Nazorati</div>
+  <div id="directions-banner" class="directions-banner" style="display:none"></div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="students">Talabalar</button>
+    <button class="tab-btn" data-tab="search">Qidiruv</button>
+    <button class="tab-btn" data-tab="stats">Statistika</button>
+    <button class="tab-btn" data-tab="export">Eksport</button>
+    <button class="tab-btn" data-tab="ki-subjects">KI fanlar</button>
+    <button class="tab-btn" data-tab="settings">Sozlamalar</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- TAB: STUDENTS -->
+  <section id="tab-students" class="tab-panel active">
+    <div class="toolbar">
+      <input type="text" id="search-input" placeholder="Ism, guruh yoki JSHSHIR boʻyicha qidirish..." autofocus>
+      <select id="filter-group"><option value="">Barcha guruhlar</option></select>
+      <select id="filter-direction"><option value="">Barcha yoʻnalishlar</option></select>
+      <select id="filter-edu-form">
+        <option value="">Barcha taʼlim shakllari</option>
+        <option value="Kunduzgi">Kunduzgi</option>
+        <option value="Sirtqi">Sirtqi</option>
+        <option value="Masofaviy">Masofaviy</option>
+      </select>
+      <select id="filter-status">
+        <option value="">Barcha holatlar</option>
+        <option value="toʻlanmagan">Toʻlanmagan</option>
+        <option value="qisman">Qisman</option>
+        <option value="toʻlangan">Toʻlangan</option>
+      </select>
+      <select id="filter-contacted">
+        <option value="">Bogʻlanish — barchasi</option>
+        <option value="1">Bogʻlanildi</option>
+        <option value="0">Bogʻlanilmadi</option>
+      </select>
+      <button id="btn-refresh" class="btn btn-primary">Yangilash</button>
+      <button id="btn-distribute-students" class="btn btn-primary" title="Kompyuter injiniringi talabalari uchun buxgalteriya toʻlovini fanlarga taqsimlaydi">💰 Taqsimlash</button>
+      <span id="last-import" class="muted"></span>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>F.I.Sh</th>
+          <th>Guruh</th>
+          <th>Kurs</th>
+          <th>Telefon</th>
+          <th>Jami qarz</th>
+          <th>Toʻlangan</th>
+          <th>Qoldiq</th>
+          <th>Holat</th>
+          <th>Bogʻlanish</th>
+        </tr>
+      </thead>
+      <tbody id="students-tbody"></tbody>
+    </table>
+
+    <div class="pagination">
+      <button id="page-prev" class="btn">&laquo; Oldingi</button>
+      <span id="page-info"></span>
+      <button id="page-next" class="btn">Keyingi &raquo;</button>
+    </div>
+  </section>
+
+  <!-- TAB: SEARCH -->
+  <section id="tab-search" class="tab-panel">
+    <div class="toolbar">
+      <input type="text" id="search2-input" placeholder="Ism, guruh yoki JSHSHIR boʻyicha qidirish..." autofocus>
+    </div>
+    <div id="search2-results" class="search-results"></div>
+    <div id="search2-detail"></div>
+  </section>
+
+  <!-- TAB: STATS -->
+  <section id="tab-stats" class="tab-panel">
+    <div class="toolbar">
+      <select id="stats-group"><option value="">Barcha guruhlar</option></select>
+      <select id="stats-direction"><option value="">Barcha yoʻnalishlar</option></select>
+      <label>Sana:</label>
+      <input type="date" id="stats-date-from">
+      <input type="date" id="stats-date-to">
+      <button id="btn-stats-refresh" class="btn btn-primary">Qidirish</button>
+    </div>
+
+    <div class="stat-cards">
+      <div class="stat-card"><div class="stat-label">Jami qarz</div><div id="stat-total-due" class="stat-value">-</div></div>
+      <div class="stat-card"><div class="stat-label">Jami toʻlangan</div><div id="stat-total-paid" class="stat-value">-</div></div>
+      <div class="stat-card"><div class="stat-label">Qoldiq</div><div id="stat-total-debt" class="stat-value">-</div></div>
+    </div>
+
+    <h3>Guruhlar kesimida</h3>
+    <table class="data-table">
+      <thead><tr><th>Guruh</th><th>Jami qarz</th><th>Toʻlangan</th><th>Qoldiq</th></tr></thead>
+      <tbody id="stats-groups-tbody"></tbody>
+    </table>
+
+    <h3>Toʻlovlar roʻyxati</h3>
+    <table class="data-table">
+      <thead><tr><th>Sana</th><th>F.I.Sh</th><th>Guruh</th><th>Fan</th><th>Summa</th><th>Izoh</th></tr></thead>
+      <tbody id="stats-payments-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- TAB: EXPORT -->
+  <section id="tab-export" class="tab-panel">
+    <h3>Eksport qilish</h3>
+    <div class="toolbar">
+      <select id="export-group"><option value="">Barcha guruhlar</option></select>
+      <select id="export-direction"><option value="">Barcha yoʻnalishlar</option></select>
+      <label>Sana:</label>
+      <input type="date" id="export-date-from">
+      <input type="date" id="export-date-to">
+    </div>
+    <div class="toolbar">
+      <a id="btn-export-csv" class="btn btn-primary" href="#" target="_blank">CSV yuklab olish (guruh kesimida)</a>
+      <a id="btn-export-pdf" class="btn btn-primary" href="#" target="_blank">PDF hisobot</a>
+    </div>
+
+    <h3>Talaba-fan tafsilotlari</h3>
+    <p class="muted">
+      Har bir talaba uchun har bir fan boʻyicha toʻlangan/toʻlanmagan holati
+      alohida qatorda (yuqoridagi guruh/yoʻnalish filtri bilan).
+    </p>
+    <div class="toolbar">
+      <a id="btn-export-student-subjects-csv" class="btn btn-primary" href="#" target="_blank">Talaba-fan CSV yuklab olish</a>
+    </div>
+
+    <h3>Bitta talaba uchun eksport</h3>
+    <div class="toolbar">
+      <input type="text" id="export-student-search" placeholder="Talaba ismi, guruh yoki JSHSHIR boʻyicha qidirish...">
+    </div>
+    <div id="export-student-results" class="search-results"></div>
+    <div id="export-student-selected" class="muted"></div>
+  </section>
+
+  <!-- TAB: KI SUBJECTS -->
+  <section id="tab-ki-subjects" class="tab-panel">
+    <h3>Kompyuter injiniringi — fanlar ustuvorligi</h3>
+    <p class="muted">
+      Buxgalteriya toʻlagan, lekin hali taqsimlanmagan pul shu tartib boʻyicha
+      (yuqoridan pastga) fanlarga avtomatik taqsimlanadi.
+    </p>
+    <div id="ki-priority-list" class="ki-priority-list"></div>
+    <div class="toolbar">
+      <button id="btn-ki-save-priority" class="btn btn-primary">Tartibni saqlash</button>
+      <button id="btn-ki-distribute" class="btn btn-primary">Taqsimlash</button>
+      <span id="ki-msg" class="muted"></span>
+    </div>
+  </section>
+
+  <!-- TAB: SETTINGS -->
+  <section id="tab-settings" class="tab-panel">
+    <h3>Sozlamalar</h3>
+    <div class="settings-box">
+      <label>Google Sheets CSV URL</label>
+      <input type="text" id="settings-csv-url" placeholder="https://docs.google.com/.../export?format=csv">
+      <label>Mening yoʻnalishlarim</label>
+      <div id="directions-checklist" class="checklist"></div>
+      <button id="btn-save-settings" class="btn btn-primary">Saqlash</button>
+      <span id="settings-msg" class="muted"></span>
+
+      <hr>
+      <label>Kompyuter injiniringi fanlari</label>
+      <p class="muted">
+        HEMIS'dan tayyorlangan qarzdor fanlar roʻyxatini talabalarga (F.I.Sh + Guruh boʻyicha) biriktiradi.
+      </p>
+      <button id="btn-ki-import" class="btn btn-primary">Kompyuter injiniringi import</button>
+      <span id="ki-import-msg" class="muted"></span>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL: STUDENT PROFILE -->
+<div id="profile-modal" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <button id="profile-close" class="modal-close">&times;</button>
+    <div id="profile-content"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" style="display:none"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

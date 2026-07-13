@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
+# Runtime data (lokal baza va loglar)
+data.db
+*.log
+
+# Nozik shaxsiy maʼlumotlar (JSHSHIR, telefon, F.I.Sh) — repoga tushmasin
+docs/*.csv
+docs/*.xlsx
