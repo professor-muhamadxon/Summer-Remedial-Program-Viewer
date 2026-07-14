@@ -11,6 +11,6 @@ dist/
 data.db
 *.log
 
-# Nozik shaxsiy maʼlumotlar (JSHSHIR, telefon, F.I.Sh) — repoga tushmasin
-docs/*.csv
-docs/*.xlsx
+# docs/ — texnik topshiriq, hujjatlar va manba maʼlumotlar (JSHSHIR, telefon,
+# F.I.Sh kabi nozik shaxsiy maʼlumotlar bo'lishi mumkin) — repoga tushmasin
+docs/
