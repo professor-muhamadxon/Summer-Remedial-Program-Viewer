@@ -14,3 +14,13 @@ data.db
 # docs/ — texnik topshiriq, hujjatlar va manba maʼlumotlar (JSHSHIR, telefon,
 # F.I.Sh kabi nozik shaxsiy maʼlumotlar bo'lishi mumkin) — repoga tushmasin
 docs/
+
+# app/data — bundle qilingan fanlar boʻyicha maʼlumotlar (talaba F.I.Sh va
+# guruh nomlarini oʻz ichiga oladi) — repoga tushmasin, faqat README qoladi
+app/data/*
+!app/data/README.txt
+
+# scripts — muassasaga xos maʼlumot tayyorlov skriptlari — repoga tushmasin,
+# faqat README qoladi
+scripts/*
+!scripts/README.txt
